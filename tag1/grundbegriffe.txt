@@ -42,4 +42,5 @@ Warum keine VM:
 11. Rechner Ports konfigurieren.
 12. Drauf achten Apache und php + Linux müssen aktuell sein.
 
+ODER IN DOCKER (kein vollständiger Befehl, nur zu Veranschaulichung):
 docker run php:8.6.1
