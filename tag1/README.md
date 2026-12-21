@@ -6,11 +6,11 @@ Arbeitet zu zweit. Füllt die Tabelle nach der Einführung aus. Danach vergleich
 
 | Frage | Virtuelle Maschine | Container |
 |---|---|---|
-| Hat ein eigenes, vollständiges Betriebssystem? | | |
-| Wie lange dauert der Start ungefähr? | | |
-| Wie groß ist so etwas ungefähr? | | |
-| Wie viele passen auf einen Rechner? | | |
-| Kann ein Windows-Programm auf einem Linux-Rechner laufen? | | |
+| Hat ein eigenes, vollständiges Betriebssystem? |Ja |Nein, nutzt den Kernel des Host-Systems | 
+| Wie lange dauert der Start ungefähr? | ca. 1 Minute oder länger |wenige Sekunden oder weniger |
+| Wie groß ist so etwas ungefähr? |mehrere GB (z. B. 20–60 GB) | meist nur MB (z. B. 10–200 MB) |
+| Wie viele passen auf einen Rechner? |wenige (ca. 5–20) | viele (Dutzende bis Hunderte) |
+| Kann ein Windows-Programm auf einem Linux-Rechner laufen? |Ja, in einer Windows-VM |Nein, ein Container nutzt den Linux-Kernel des Hosts |
 
 Nennt eine Situation, in der ihr lieber eine VM nehmen würdet.
 
@@ -19,10 +19,15 @@ Nennt eine Situation, in der ihr lieber eine VM nehmen würdet.
 Öffne https://hub.docker.com und such nach `nginx`.
 
 1. Woran erkennst du ein offizielles Image („Docker Official Image“)? Warum ist das wichtig?
+   Offizielle Images haben das grüne Abzeichen „Docker Official Image“ und keinen Benutzer- oder Organisationsnamen vor dem Namen (z. B. nur `nginx`). Wichtig, weil sie von Docker gepflegt, regelmäßig aktualisiert und auf Sicherheitslücken geprüft werden.
 2. Wie oft wurde nginx heruntergeladen?
+   Über 1 Milliarde Mal (1B+ Pulls), dazu über 10.000 Sterne (10K+).
 3. Such zusätzlich nach `mariadb` und `wordpress`. Sind das auch offizielle Images?
+   Ja, beide sind Docker Official Images.
 4. Such nach einem Image, das kein offizielles ist. Woran erkennst du den Unterschied?
+   Beispiel: `nginx/nginx-ingress`. Vor dem Namen steht ein Organisationsname (`nginx/`), und statt „Docker Official Image“ hat es das blaue Abzeichen „Verified Publisher“ (NGINX Inc.).
 5. Öffne die Seite des offiziellen nginx-Images und such den Abschnitt „How to use this image“. Was steht dort?
+    Wie man das Image startet, z. B. `docker run --name some-nginx -d -p 8080:80 nginx`, wie man eigene Webseiten einbindet (`/usr/share/nginx/html`) und die Konfiguration anpasst.
 
 ## Teil C: Tags und Versionen
 
@@ -37,10 +42,14 @@ Ein Image-Name besteht aus Name und Tag, getrennt durch einen Doppelpunkt: `ngin
    docker pull nginx:latest
    docker images nginx
    ```
+      Ergebnis (`docker images nginx`): nginx:1.27 = 282 MB (Download 75,5 MB), nginx:1.27-alpine = 74,5 MB (Download 21,9 MB), nginx:latest = 244 MB (Download 66,9 MB). Die Alpine-Variante ist mit Abstand am kleinsten. `latest` hat eine andere ID als `1.27`, ist also eine neuere Version.
 
 3. Welche Variante ist am kleinsten? Was bedeutet „alpine“?
-4. Eine Versionsnummer wie `1.27.3` hat drei Teile. Was könnten die bedeuten?
+   Die Alpine-Variante ist am kleinsten (74,5 MB statt 282 MB, also ca. ein Viertel). Alpine Linux ist eine sehr kleine Linux-Distribution (ca. 5–8 MB), die nur das Nötigste enthält. Dadurch lädt das Image schneller, braucht weniger Speicher und bietet weniger Angriffsfläche.
+4. Eine Versionsnummer wie `1.27.3` hat drei Teile. Was könnten die bedeuten
+   Major.Minor.Patch (Semantic Versioning): 1 = Hauptversion (große Änderungen, evtl. nicht kompatibel), 27 = Nebenversion (neue Funktionen, kompatibel), 3 = Patch (Fehler- und Sicherheitskorrekturen).
 5. Ein Kollege schreibt in alle Anleitungen nur `nginx` ohne Tag. Welches Problem bekommt er in einem Jahr?
+   Ohne Tag nimmt Docker automatisch `latest`. Das ist in einem Jahr eine andere, neuere Version (man sieht schon heute: `latest` ≠ `1.27`). Sie kann sich anders verhalten oder Fehler verursachen, und die Anleitung liefert nicht mehr dasselbe Ergebnis. Besser immer eine feste Version angeben, z. B. `nginx:1.27`.
 
 ## Teil D: Der erste Test
 
