@@ -58,15 +58,22 @@ docker run hello-world
 ```
 
 1. Lies die Ausgabe in Ruhe. Docker erklärt darin selbst, welche vier Schritte passiert sind. Schreib sie in eigenen Worten auf.
+   1) Der Docker Client (Befehl `docker`) kontaktiert die Docker Engine (Daemon).
+   2) Die Engine lädt das Image `hello-world` von Docker Hub (Registry) herunter, passend zur CPU (amd64).
+   3) Die Engine erstellt aus dem Image einen Container und startet ihn. Das Programm darin erzeugt den Text.
+   4) Die Engine schickt die Ausgabe an den Client, der sie im Terminal anzeigt.
 2. Führ den Befehl noch einmal aus. Was fehlt diesmal in der Ausgabe und warum?
+   Die Zeilen zum Herunterladen fehlen („Unable to find image locally“, „Pulling from …“). Das Image ist schon lokal gespeichert, deshalb muss Docker es nicht noch einmal laden. Der Start ist dadurch schneller.
 3. Läuft der Container noch? Prüfe es:
 
    ```bash
    docker ps
    docker ps -a
    ```
-
+   Nein, der Container läuft nicht mehr. Er gibt nur den Text aus und beendet sich dann (Status „Exited (0)“ = ohne Fehler beendet).
+   
    Was ist der Unterschied zwischen den beiden Befehlen?
+   `docker ps` zeigt nur laufende Container, die Liste ist leer. `docker ps -a` zeigt alle Container, auch beendete. Dort sieht man zwei hello-world-Container (kind_sutherland und distracted_hypatia) mit Status „Exited (0)“, also ohne Fehler beendet. Zwei Container, weil der Befehl zweimal ausgeführt wurde: Aus einem Image können mehrere Container entstehen.
 
 ## Teil E: Der erste Webserver
 
